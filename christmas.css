@@ -368,3 +368,5 @@ footer{padding-right:66px!important}
 @media(max-width:760px){.intro h1{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif!important}}
 /* 2026-12-14 左侧文字块整体上移 */
 @media(max-width:760px){.intro{top:88px!important}}
+/* 2026-12-14 手机上场景整体下移，避免标题被树挡住 */
+@media(max-width:760px){#scene{transform:translateY(46px)!important}}
