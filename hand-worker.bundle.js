@@ -1,28 +1,28 @@
 (function(){try{
 var h=String((self.location&&self.location.hostname)||"");
 if(h==="localhost"||h==="127.0.0.1"||h==="")return;
-var BASES=["https://cdn.jsdelivr.net/gh/2078709941-web/2078709941-web.github.io@main","https://gh-proxy.com/https://raw.githubusercontent.com/2078709941-web/2078709941-web.github.io/main"];
+var BASES=["https://gh-proxy.com/https://raw.githubusercontent.com/2078709941-web/2078709941-web.github.io/main","https://cdn.jsdelivr.net/gh/2078709941-web/2078709941-web.github.io@main"];
 var KEYS=["/public/models/","/vendor/mediapipe/"];
-var picked=null,picking=null;
+var base=null,failedAt=0,probing=null;
 function keyIndex(u){for(var i=0;i<KEYS.length;i++){var k=u.indexOf(KEYS[i]);if(k>=0)return k;}return -1;}
+function probe(b){
+  var ctrl=new AbortController(),tm=setTimeout(function(){ctrl.abort();},8000);
+  return self.fetch(b+KEYS[0]+"hand_landmarker.task",{signal:ctrl.signal,headers:{Range:"bytes=0-1023"}}).then(function(r){clearTimeout(tm);return !!(r&&r.ok);},function(){clearTimeout(tm);return false;});
+}
 function pick(){
-  if(picked!==null)return Promise.resolve(picked);
-  if(picking)return picking;
-  picking=(function(){
+  if(base!==null)return Promise.resolve(base);
+  if(probing)return probing;
+  if(failedAt&&Date.now()-failedAt<15000)return Promise.resolve("");
+  probing=(function(){
     var i=0;
     function next(){
-      if(i>=BASES.length){picked="";return "";}
+      if(i>=BASES.length){base="";failedAt=Date.now();return "";}
       var b=BASES[i++];
-      var ctrl=new AbortController();var tm=setTimeout(function(){ctrl.abort();},5000);
-      return self.fetch(b+KEYS[0]+"hand_landmarker.task",{signal:ctrl.signal,headers:{Range:"bytes=0-1023"}}).then(function(r){
-        clearTimeout(tm);
-        if(r&&r.ok){picked=b;return b;}
-        return next();
-      }).catch(function(){clearTimeout(tm);return next();});
+      return probe(b).then(function(ok){if(ok){base=b;return b;}return next();});
     }
     return Promise.resolve().then(next);
   })();
-  return picking;
+  return probing.then(function(v){probing=null;return v;},function(){probing=null;return "";});
 }
 var of=self.fetch;
 if(typeof of==="function"){
@@ -31,7 +31,7 @@ if(typeof of==="function"){
       var u=(typeof input==="string")?input:(input&&input.url)||"";
       var k=keyIndex(u);
       if(k<0)return of.apply(self,arguments);
-      return pick().then(function(b){var url=(b?b+u.slice(k):u);return of.call(self,url,init);});
+      return pick().then(function(b){return of.call(self,b?(b+u.slice(k)):u,init);});
     }catch(e){}
     return of.apply(self,arguments);
   };
