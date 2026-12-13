@@ -195,3 +195,6 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 /* 2026-12-14：首屏可见署名 */
 .byline{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#efd19a;opacity:.85}
 @media(max-width:760px){.byline{font-size:9px;letter-spacing:2px;margin-top:5px}}
+
+/* 2026-12-14：隐藏页脚左侧文字行，保留暂停自转与画质 */
+footer>span:first-child{display:none!important}
