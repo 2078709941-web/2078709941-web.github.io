@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>Christmas tree</title><link rel="stylesheet" href="/christmas.css?v=ui3"><script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>Christmas tree</title><link rel="stylesheet" href="/christmas.css?v=ui6"><script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script></head>
 <body>
 <div id="scene" aria-label="可旋转的圣诞粒子场景"></div>
 <header class="topbar"><a class="brand" href="/">✦ <span>Christmas tree<small>A LITTLE CHRISTMAS LIGHT</small></span></a><div class="top-actions"><span class="privacy">本地运行 · 照片不上传</span><button id="fullscreen" class="quiet" title="只看作品，按 Esc 退出全屏">全屏欣赏</button></div></header>
@@ -68,4 +68,28 @@
 <button id="bgm-btn" type="button" aria-label="背景音乐开关" title="背景音乐">♪</button>
 <style>#bgm-btn{position:fixed;right:18px;bottom:18px;z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,216,131,.5);background:rgba(8,22,16,.62);color:#ffd883;font-size:19px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}#bgm-btn.off{color:rgba(255,216,131,.5);border-color:rgba(255,216,131,.28)}#bgm-btn.loading{animation:bgmPulse 1.2s ease-in-out infinite}@keyframes bgmPulse{0%,100%{opacity:.45}50%{opacity:1}}</style>
 <script>(function(){var a=document.getElementById("bgm"),b=document.getElementById("bgm-btn"),want=false,fade=null;function paint(){b.classList.toggle("off",!want);}function ramp(){clearInterval(fade);fade=setInterval(function(){if(a.volume<0.45){a.volume=Math.min(0.45,a.volume+0.03);}else{clearInterval(fade);}},120);}function start(){want=true;paint();a.volume=0;b.classList.add("loading");var p=a.play();if(p&&p.catch)p.catch(function(){});}function stop(){want=false;paint();a.pause();}a.addEventListener("playing",function(){want=true;paint();b.classList.remove("loading");ramp();});a.addEventListener("waiting",function(){b.classList.add("loading");});a.addEventListener("canplay",function(){b.classList.remove("loading");});a.addEventListener("pause",function(){want=false;paint();});var FB="/audio/xmas.mp3?v=u1";a.addEventListener("error",function(){if(a.getAttribute("src")!==FB){a.src=FB;if(want){var q=a.play();if(q&&q.catch)q.catch(function(){});}}});b.addEventListener("click",function(e){e.stopPropagation();if(want){stop();}else{start();}});var armed=function(){start();document.removeEventListener("pointerdown",armed,true);document.removeEventListener("keydown",armed,true);};document.addEventListener("pointerdown",armed,true);document.addEventListener("keydown",armed,true);paint();})();</script>
-<script>window.addEventListener("load",function(){var e=document.getElementById("creator-credit");if(!e)return;function set(){if(e.textContent!=="wudizhu1007")e.textContent="wudizhu1007";}set();setTimeout(set,600);setTimeout(set,2000);new MutationObserver(set).observe(e,{childList:true,characterData:true,subtree:true});});</script></body></html>
+<script>window.addEventListener("load",function(){var e=document.getElementById("creator-credit");if(!e)return;function set(){if(e.textContent!=="wudizhu1007")e.textContent="wudizhu1007";}set();setTimeout(set,600);setTimeout(set,2000);new MutationObserver(set).observe(e,{childList:true,characterData:true,subtree:true});});</script><script>(function(){window.addEventListener("load",function(){
+ var dock=document.querySelector(".shape-dock");if(!dock)return;
+ var btns=[].slice.call(dock.querySelectorAll("button[data-shape]"));if(!btns.length)return;
+ var chip=document.createElement("span");chip.className="dock-chip";dock.appendChild(chip);
+ function move(){var b=dock.querySelector("button.selected")||btns[0];
+  chip.style.width=b.offsetWidth+"px";chip.style.height=b.offsetHeight+"px";
+  chip.style.transform="translate("+b.offsetLeft+"px,"+b.offsetTop+"px)";}
+ move();new MutationObserver(move).observe(dock,{attributes:true,subtree:true,attributeFilter:["class"]});
+ window.addEventListener("resize",move);
+ var sx=0,sy=0,on=false,lock=false,timer=null;
+ dock.addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY;on=true;},{passive:true});
+ dock.addEventListener("pointerup",function(e){if(!on)return;on=false;
+  var dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.abs(dx)<26||Math.abs(dx)<Math.abs(dy)*1.1)return;
+  var cur=0,i;for(i=0;i<btns.length;i++){if(btns[i].classList.contains("selected"))cur=i;}
+  var next=cur+(dx<0?1:-1);
+  if(next<0||next>=btns.length)return;
+  lock=true;clearTimeout(timer);timer=setTimeout(function(){lock=false;},300);
+  setTimeout(function(){lock=false;btns[next].click();},0);
+ },{passive:true});
+ dock.addEventListener("pointercancel",function(){on=false;},{passive:true});
+ dock.addEventListener("click",function(e){if(lock){e.stopPropagation();e.preventDefault();}},true);
+})})();</script>
+
+</body></html>
