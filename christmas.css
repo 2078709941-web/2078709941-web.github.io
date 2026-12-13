@@ -197,4 +197,4 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 @media(max-width:760px){.byline{font-size:9px;letter-spacing:2px;margin-top:5px}}
 
 /* 2026-12-14：隐藏页脚左侧文字行，保留暂停自转与画质 */
-footer>span:first-child{display:none!important}
+footer>span:first-child{display:block!important}
