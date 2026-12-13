@@ -63,5 +63,44 @@
 <footer><span><span class="footer-tagline">MADE OF LIGHT &amp; QUIET WISHES</span><small id="creator-credit"></small></span><span>拖动旋转 · 滚轮缩放 · <span id="photo-pick-hint">点击照片球</span></span><button class="quiet" id="motion">暂停自转</button><select id="quality" aria-label="画质"><option value="high">精细画质</option><option value="low">流畅画质</option></select></footer>
 <div id="loading" role="status">正在点亮圣诞树…</div>
 <dialog id="photo-dialog" aria-label="照片查看" aria-describedby="photo-title"><div class="photo-frame"><img id="large-photo" alt="选中的圣诞回忆"><span class="photo-glass" aria-hidden="true"></span><canvas id="christmas-frame-canvas" class="christmas-frame-canvas" aria-hidden="true"></canvas><button id="close-photo" aria-label="关闭照片" title="关闭照片">×</button></div><div class="photo-caption"><span id="photo-title"></span></div><div class="photo-nav"><button id="previous-photo" aria-label="上一张">上一张</button><span id="photo-index"></span><button id="next-photo" aria-label="下一张">下一张</button></div></dialog>
-<script type="module" src="/app.bundle.js"></script>
+<script>(function(){try{
+var h=String((self.location&&self.location.hostname)||"");
+if(h==="localhost"||h==="127.0.0.1"||h==="")return;
+var BASES=["https://cdn.jsdelivr.net/gh/2078709941-web/2078709941-web.github.io@main","https://gh-proxy.com/https://raw.githubusercontent.com/2078709941-web/2078709941-web.github.io/main"];
+var KEYS=["/public/models/","/vendor/mediapipe/"];
+var picked=null,picking=null;
+function keyIndex(u){for(var i=0;i<KEYS.length;i++){var k=u.indexOf(KEYS[i]);if(k>=0)return k;}return -1;}
+function pick(){
+  if(picked!==null)return Promise.resolve(picked);
+  if(picking)return picking;
+  picking=(function(){
+    var i=0;
+    function next(){
+      if(i>=BASES.length){picked="";return "";}
+      var b=BASES[i++];
+      var ctrl=new AbortController();var tm=setTimeout(function(){ctrl.abort();},5000);
+      return self.fetch(b+KEYS[0]+"hand_landmarker.task",{signal:ctrl.signal,headers:{Range:"bytes=0-1023"}}).then(function(r){
+        clearTimeout(tm);
+        if(r&&r.ok){picked=b;return b;}
+        return next();
+      }).catch(function(){clearTimeout(tm);return next();});
+    }
+    return Promise.resolve().then(next);
+  })();
+  return picking;
+}
+var of=self.fetch;
+if(typeof of==="function"){
+  self.fetch=function(input,init){
+    try{
+      var u=(typeof input==="string")?input:(input&&input.url)||"";
+      var k=keyIndex(u);
+      if(k<0)return of.apply(self,arguments);
+      return pick().then(function(b){var url=(b?b+u.slice(k):u);return of.call(self,url,init);});
+    }catch(e){}
+    return of.apply(self,arguments);
+  };
+}
+}catch(e){}})();
+</script><script type="module" src="/app.bundle.js"></script>
 </body></html>
