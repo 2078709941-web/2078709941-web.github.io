@@ -335,3 +335,17 @@ footer{padding-right:66px!important}
  .top-actions .top-upload{padding:6px 9px!important;font-size:10.5px!important;letter-spacing:.5px!important}
  .top-actions .quiet{padding:6px 8px!important;font-size:10.5px!important}
 }
+/* 2026-12-14 主标题降低存在感，和画面更融合 */
+.intro h1{
+ font-size:clamp(26px,2.9vw,44px)!important;
+ font-weight:300!important;
+ letter-spacing:6px!important;
+ line-height:1.75!important;
+ color:#eee3cd!important;
+ text-shadow:0 0 26px rgba(255,232,190,.28),0 2px 18px rgba(3,10,7,.55)!important;
+ margin:22px 0 20px!important;
+ opacity:.94!important;
+}
+@media(max-width:760px){
+ .intro h1{font-size:23px!important;letter-spacing:4px!important;line-height:1.8!important;margin:16px 0 14px!important}
+}
