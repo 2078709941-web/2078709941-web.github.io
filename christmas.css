@@ -198,3 +198,54 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 
 /* 2026-12-14：隐藏页脚左侧文字行，保留暂停自转与画质 */
 footer>span:first-child{display:block!important}
+
+/* 2026-12-14 自定义视觉：直角 + 金线 + 衬线字，替换原版圆角玻璃胶囊风格 */
+button,select{
+ font-family:Georgia,"Songti SC",SimSun,serif;
+ font-size:12px;letter-spacing:1.6px;border-radius:0;
+ border:1px solid #a08756aa;background:linear-gradient(180deg,#13241def,#0a1611f5);
+ color:#e9d9b6;padding:9px 15px;transition:background-color .2s,border-color .2s,color .2s;
+}
+button:hover:not(:disabled){border-color:#efd6a2;color:#fff4dc;background:#1b2e24}
+button:disabled{opacity:.35}
+button.quiet{background:transparent;border-color:#a0875655;letter-spacing:2px}
+button.quiet:hover:not(:disabled){background:#ffffff08;border-color:#efd6a2}
+.camera-row #start,#start{
+ flex:1;background:#ecd2a1;color:#0d1a14;border:1px solid #f7e6c4;
+ font-weight:600;letter-spacing:4px;text-transform:uppercase;
+}
+.camera-row #start:hover,#start:hover{background:#f8e7c5;color:#0d1a14}
+select{border-radius:0;appearance:none;padding-right:26px;letter-spacing:1.2px}
+.control-panel{border-radius:0;border:1px solid #a0875640;background:linear-gradient(160deg,#11211aef,#081009f7)}
+#camera-inset{border-radius:0;border-color:#a0875666}
+#hide-camera{border-radius:0}
+.upload-button{border-radius:0;background:transparent;color:#ecd2a1;border:1px solid #c9ae79;letter-spacing:2.5px;padding:12px 20px;transition:.2s}
+.upload-button:hover{background:#ecd2a11a;color:#fff3d8;border-color:#ecd2a1}
+.shape-dock{border-radius:0;background:#0a1611f7;border:1px solid #a0875655;padding:6px;gap:0}
+.shape-dock button{border-radius:0;border:1px solid transparent;border-left:1px solid #a0875633;min-width:86px;letter-spacing:2px;padding:9px 12px;color:#a9b6a5}
+.shape-dock button:first-child{border-left:1px solid transparent}
+.shape-dock button span{font-size:15px;margin-bottom:4px;opacity:.95}
+.shape-dock button.selected{background:#ecd2a114;border-color:#c9ae79;color:#ffeecb}
+#bgm-btn{border-radius:50%;border-color:#c9ae79;background:#0a1611f0}
+#photo-dialog dialog,dialog{border-radius:0}
+
+/* 2026-12-14 覆盖原版按钮细节（高优先级） */
+.panel-actions button,footer button,footer select,#fullscreen,#hide-camera,#close-photo,
+#previous-photo,#next-photo,.photo-nav button,#settings-drawer button,#settings-drawer select,
+.shape-dock button,#stop,#start{border-radius:0!important}
+.panel-actions button,footer button,footer select,#settings-drawer button,#settings-drawer select,#stop{
+ background:linear-gradient(180deg,#13241def,#0a1611f5)!important;color:#e9d9b6!important;
+ border:1px solid #a08756aa!important;letter-spacing:1.6px!important;font-family:Georgia,"Songti SC",SimSun,serif!important;
+}
+.panel-actions #start,#start{background:#ecd2a1!important;color:#0d1a14!important;border:1px solid #f7e6c4!important;letter-spacing:4px!important}
+.panel-actions #start:hover,#start:hover{background:#f8e7c5!important}
+.panel-actions button:hover:not(:disabled),footer button:hover:not(:disabled),#settings-drawer button:hover:not(:disabled){
+ background:#1b2e24!important;border-color:#efd6a2!important;color:#fff4dc!important}
+.shape-dock button{background:transparent!important;color:#a9b6a5!important;border:1px solid transparent!important;border-left:1px solid #a0875633!important}
+.shape-dock button:first-child{border-left:1px solid transparent!important}
+.shape-dock button.selected{background:#ecd2a114!important;border-color:#c9ae79!important;color:#ffeecb!important}
+#bgm-btn{border-radius:50%!important;border:1px solid #c9ae79!important;background:#0a1611f0!important}
+
+/* 2026-12-14 页脚右侧给音乐按钮让位 */
+footer{padding-right:66px!important}
+@media(max-width:760px){footer{padding-right:60px!important}}
