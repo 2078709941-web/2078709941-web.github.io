@@ -189,4 +189,4 @@ html:fullscreen #photo-dialog :is(.photo-caption,.photo-nav,#close-photo){displa
 #photo-status{display:none!important}
 #photo-shortcuts{display:none!important}
 .footer-tagline{display:none!important}
-#creator-credit{display:none!important}
+#creator-credit{display:block!important;margin-top:4px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#efd19a;opacity:.9}
