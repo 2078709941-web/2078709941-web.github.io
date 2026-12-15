@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>Merry Christmas</title><link rel="stylesheet" href="/christmas.css?v=u25"><script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>Merry Christmas</title><link rel="stylesheet" href="/christmas.css?v=u27"><script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script></head>
 <body>
 <div id="scene" aria-label="可旋转的圣诞粒子场景"></div>
 <header class="topbar"><a class="brand" href="/">✦ <span>Merry Christmas<small>MADE OF LIGHT &amp; QUIET WISHES</small></span></a><div class="top-actions"><label class="upload-button top-upload" for="photos" tabindex="0">＋ 放入我的照片</label><span class="privacy">本地运行 · 照片不上传</span><button id="fullscreen" class="quiet" title="只看作品，按 Esc 退出全屏">全屏欣赏</button></div></header>
@@ -92,4 +92,4 @@
  dock.addEventListener("click",function(e){if(lock){e.stopPropagation();e.preventDefault();}},true);
 })})();</script>
 
-</body></html>
+<script>/* 2026-12-15 摄像头小窗出现时，把底部按钮条抬到小窗上方 */ (function(){function place(){var inset=document.getElementById("camera-inset");var panel=document.querySelector(".control-panel");if(!inset||!panel)return;var base=146;var cs=getComputedStyle(inset);var shown=cs.display!=="none"&&cs.visibility!=="hidden"&&inset.offsetHeight>0;if(shown&&window.innerWidth<=760){var r=inset.getBoundingClientRect();if(r.height>0){base=Math.max(base,Math.round(window.innerHeight-r.top+16));}}document.documentElement.style.setProperty("--panel-bottom",base+"px");}window.addEventListener("load",place);window.addEventListener("resize",place);document.addEventListener("DOMContentLoaded",function(){var inset=document.getElementById("camera-inset");if(!inset)return;new MutationObserver(place).observe(inset,{attributes:true,attributeFilter:["hidden","style","class"]});if(window.ResizeObserver)new ResizeObserver(place).observe(inset);});setInterval(place,800);})();</script></body></html>
